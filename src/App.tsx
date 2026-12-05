@@ -3,6 +3,9 @@ import Navbar from './components/Navbar';
 import Sidebar, { menus } from './components/Sidebar';
 import type { PerfilUsuario } from './models/Usuario';
 import Login from './pages/Login';
+import Periodos from './pages/Periodos';
+import Professores from './pages/Professores';
+import Salas from './pages/Salas';
 import { authService } from './services/authService';
 
 // Só deixa entrar o usuário logado do perfil da rota; os outros vão para o login ou para a própria tela inicial.
@@ -34,7 +37,11 @@ export default function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/aluno" element={<Layout perfil="ALUNO" />} />
       <Route path="/professor" element={<Layout perfil="PROFESSOR" />} />
-      <Route path="/coordenador" element={<Layout perfil="COORDENADOR" />} />
+      <Route path="/coordenador" element={<Layout perfil="COORDENADOR" />}>
+        <Route path="salas" element={<Salas />} />
+        <Route path="periodos" element={<Periodos />} />
+        <Route path="professores" element={<Professores />} />
+      </Route>
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
   );
