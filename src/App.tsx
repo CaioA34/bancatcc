@@ -1,3 +1,41 @@
+import { Navigate, Outlet, Route, Routes, useNavigate } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import Sidebar, { menus } from './components/Sidebar';
+import type { PerfilUsuario } from './models/Usuario';
+import Login from './pages/Login';
+import { authService } from './services/authService';
+
+// Só deixa entrar o usuário logado do perfil da rota; os outros vão para o login ou para a própria tela inicial.
+function Layout({ perfil }: { perfil: PerfilUsuario }) {
+  const navigate = useNavigate();
+  const usuario = authService.usuarioLogado();
+  if (!usuario) return <Navigate to="/login" replace />;
+  if (usuario.perfil !== perfil) return <Navigate to={menus[usuario.perfil][0].rota} replace />;
+
+  function sair() {
+    authService.sair();
+    navigate('/login');
+  }
+
+  return (
+    <div className="d-flex flex-column flex-md-row min-vh-100">
+      <Sidebar perfil={perfil} />
+      <div className="flex-grow-1 bg-light">
+        <Navbar usuario={usuario} onSair={sair} />
+        <main className="container-fluid p-4"><Outlet /></main>
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
-  return <h1 className="container p-4">BancaTCC</h1>;
+  return (
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route path="/aluno" element={<Layout perfil="ALUNO" />} />
+      <Route path="/professor" element={<Layout perfil="PROFESSOR" />} />
+      <Route path="/coordenador" element={<Layout perfil="COORDENADOR" />} />
+      <Route path="*" element={<Navigate to="/login" replace />} />
+    </Routes>
+  );
 }
