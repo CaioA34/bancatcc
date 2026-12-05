@@ -1,0 +1,61 @@
+{
+  "usuarios": [
+    { "id": 1, "nome": "Helena Costa", "email": "helena@univ.edu.br", "senha": "123", "perfil": "COORDENADOR", "ativo": true, "criadoEm": "2026-08-01T09:00" },
+    { "id": 2, "nome": "Carlos Lima", "email": "carlos@univ.edu.br", "senha": "123", "perfil": "PROFESSOR", "ativo": true, "criadoEm": "2026-08-01T09:00" },
+    { "id": 3, "nome": "Marta Alves", "email": "marta@univ.edu.br", "senha": "123", "perfil": "PROFESSOR", "ativo": true, "criadoEm": "2026-08-01T09:00" },
+    { "id": 4, "nome": "Rui Prado", "email": "rui@ufg.br", "senha": "123", "perfil": "PROFESSOR", "ativo": true, "criadoEm": "2026-08-01T09:00" },
+    { "id": 5, "nome": "Ana Reis", "email": "ana.reis@univ.edu.br", "senha": "123", "perfil": "PROFESSOR", "ativo": true, "criadoEm": "2026-08-01T09:00" },
+    { "id": 6, "nome": "Mariana Oliveira", "email": "mariana@univ.edu.br", "senha": "123", "perfil": "ALUNO", "ativo": true, "criadoEm": "2026-08-01T09:00" },
+    { "id": 7, "nome": "Lívia Martins", "email": "livia@univ.edu.br", "senha": "123", "perfil": "ALUNO", "ativo": true, "criadoEm": "2026-08-01T09:00" },
+    { "id": 8, "nome": "Pedro Rocha", "email": "pedro@univ.edu.br", "senha": "123", "perfil": "ALUNO", "ativo": true, "criadoEm": "2026-08-01T09:00" }
+  ],
+  "cursos": [
+    { "id": 1, "nome": "Ciência da Computação", "codigo": "CC", "coordenadorId": 1 }
+  ],
+  "alunos": [
+    { "id": 1, "usuarioId": 6, "cursoId": 1, "matricula": "2022001" },
+    { "id": 2, "usuarioId": 7, "cursoId": 1, "matricula": "2022002" },
+    { "id": 3, "usuarioId": 8, "cursoId": 1, "matricula": "2022003" }
+  ],
+  "professores": [
+    { "id": 1, "usuarioId": 2, "siape": "1001", "titulacao": "DOUTOR", "areaAtuacao": "Inteligência Artificial", "externo": false, "instituicaoOrigem": "" },
+    { "id": 2, "usuarioId": 3, "siape": "1002", "titulacao": "DOUTOR", "areaAtuacao": "Engenharia de Software", "externo": false, "instituicaoOrigem": "" },
+    { "id": 3, "usuarioId": 4, "siape": "2001", "titulacao": "DOUTOR", "areaAtuacao": "Redes de Computadores", "externo": true, "instituicaoOrigem": "UFG" },
+    { "id": 4, "usuarioId": 5, "siape": "1003", "titulacao": "MESTRE", "areaAtuacao": "Banco de Dados", "externo": false, "instituicaoOrigem": "" }
+  ],
+  "periodos": [
+    { "id": 1, "descricao": "2026-2", "inicioAgendamento": "2026-11-23", "fimAgendamento": "2026-12-18", "prazoEnvioPreBanca": "2026-11-20", "prazoEnvioVersaoFinal": "2026-12-19" }
+  ],
+  "tccs": [
+    { "id": 1, "alunoId": 1, "orientadorId": 1, "coorientadorId": 4, "periodoId": 1, "titulo": "Classificação de imagens de raio-X com redes neurais convolucionais", "resumo": "Uso de CNNs para apoiar o diagnóstico por imagem.", "palavrasChave": "CNN, raio-X, deep learning", "status": "APTO_BANCA", "criadoEm": "2026-08-10T10:00" },
+    { "id": 2, "alunoId": 2, "orientadorId": 2, "coorientadorId": null, "periodoId": 1, "titulo": "Monitoramento da qualidade do ar com IoT", "resumo": "Sensores de baixo custo para medir poluentes.", "palavrasChave": "IoT, sensores, qualidade do ar", "status": "AGENDADO", "criadoEm": "2026-08-12T10:00" },
+    { "id": 3, "alunoId": 3, "orientadorId": 1, "coorientadorId": null, "periodoId": 1, "titulo": "App móvel para controle de estoque", "resumo": "Aplicativo para pequenos comércios.", "palavrasChave": "mobile, estoque", "status": "EM_ANDAMENTO", "criadoEm": "2026-08-15T10:00" }
+  ],
+  "arquivos": [
+    { "id": 1, "tccId": 1, "enviadoPor": 6, "tipo": "PRE_BANCA", "versao": 1, "nomeOriginal": "tcc_mariana_v1.pdf", "mimeType": "application/pdf", "tamanhoBytes": 4299161, "enviadoEm": "2026-11-10T21:05", "status": "REJEITADO", "observacao": "Primeira versão completa." },
+    { "id": 2, "tccId": 1, "enviadoPor": 6, "tipo": "PRE_BANCA", "versao": 2, "nomeOriginal": "tcc_mariana_v2.pdf", "mimeType": "application/pdf", "tamanhoBytes": 5033165, "enviadoEm": "2026-11-18T10:32", "status": "APROVADO_ORIENTADOR", "observacao": "Ajustei a seção de resultados." },
+    { "id": 3, "tccId": 2, "enviadoPor": 7, "tipo": "PRE_BANCA", "versao": 1, "nomeOriginal": "tcc_livia_v1.pdf", "mimeType": "application/pdf", "tamanhoBytes": 3145728, "enviadoEm": "2026-11-12T15:00", "status": "APROVADO_ORIENTADOR", "observacao": "" },
+    { "id": 4, "tccId": 3, "enviadoPor": 8, "tipo": "PRE_BANCA", "versao": 1, "nomeOriginal": "tcc_pedro_v1.pdf", "mimeType": "application/pdf", "tamanhoBytes": 2097152, "enviadoEm": "2026-11-19T18:20", "status": "PENDENTE", "observacao": "Versão para a banca." }
+  ],
+  "salas": [
+    { "id": 1, "nome": "Sala 204", "bloco": "C", "capacidade": 30, "possuiProjetor": true },
+    { "id": 2, "nome": "Sala 110", "bloco": "B", "capacidade": 20, "possuiProjetor": false },
+    { "id": 3, "nome": "Auditório", "bloco": "A", "capacidade": 80, "possuiProjetor": true }
+  ],
+  "disponibilidades": [],
+  "bancas": [
+    { "id": 1, "tccId": 2, "salaId": 1, "arquivoAvaliadoId": 3, "dataHoraInicio": "2026-11-25T14:00", "duracaoMinutos": 90, "modalidade": "PRESENCIAL", "linkRemoto": "", "status": "CANCELADA", "criadoEm": "2026-11-20T09:00" },
+    { "id": 2, "tccId": 2, "salaId": 1, "arquivoAvaliadoId": 3, "dataHoraInicio": "2026-12-10T14:00", "duracaoMinutos": 90, "modalidade": "PRESENCIAL", "linkRemoto": "", "status": "CONFIRMADA", "criadoEm": "2026-11-26T09:00" }
+  ],
+  "membrosBanca": [
+    { "id": 1, "bancaId": 2, "professorId": 2, "papel": "PRESIDENTE", "statusConvite": "PENDENTE", "respondidoEm": null },
+    { "id": 2, "bancaId": 2, "professorId": 1, "papel": "AVALIADOR", "statusConvite": "PENDENTE", "respondidoEm": null },
+    { "id": 3, "bancaId": 2, "professorId": 3, "papel": "AVALIADOR", "statusConvite": "PENDENTE", "respondidoEm": null },
+    { "id": 4, "bancaId": 2, "professorId": 4, "papel": "SUPLENTE", "statusConvite": "PENDENTE", "respondidoEm": null }
+  ],
+  "avaliacoes": [
+    { "id": 1, "membroBancaId": 2, "nota": 8.5, "parecer": "Bom trabalho, metodologia clara.", "exigeCorrecoes": false, "registradaEm": "2026-12-10T15:40" }
+  ],
+  "atas": [],
+  "notificacoes": []
+}
