@@ -4,6 +4,7 @@ import Badge from '../components/Badge';
 import Button from '../components/Button';
 import Card from '../components/Card';
 import Input from '../components/Input';
+import InputData from '../components/InputData';
 import Modal from '../components/Modal';
 import Select from '../components/Select';
 import Spinner from '../components/Spinner';
@@ -17,6 +18,11 @@ import { salaService } from '../services/salaService';
 import { tccService } from '../services/tccService';
 
 const statusBanca: StatusBanca[] = ['SOLICITADA', 'CONFIRMADA', 'REAGENDADA', 'REALIZADA', 'CANCELADA'];
+
+// Cores dos números dos contadores, como no Figma.
+const corDoContador: Record<StatusBanca, string> = {
+  SOLICITADA: 'warning', CONFIRMADA: 'primary', REAGENDADA: 'info', REALIZADA: 'success', CANCELADA: 'secondary',
+};
 
 export default function AgendaBancas() {
   const [bancas, setBancas] = useState<BancaDetalhada[]>([]);
@@ -113,7 +119,10 @@ export default function AgendaBancas() {
       <div className="row">
         {statusBanca.slice(0, 4).map((s) => (
           <div className="col-6 col-md-3" key={s}>
-            <Card title={s}><span className="fs-3">{bancas.filter((b) => b.status === s).length}</span></Card>
+            <Card>
+              <small className="text-muted">{s.charAt(0) + s.slice(1).toLowerCase()}s</small>
+              <div className={`fs-2 fw-bold text-${corDoContador[s]}`}>{bancas.filter((b) => b.status === s).length}</div>
+            </Card>
           </div>
         ))}
       </div>
@@ -152,8 +161,8 @@ export default function AgendaBancas() {
 
       <Modal show={!!reagendando} title="Reagendar banca" onClose={() => setReagendando(null)}>
         <form onSubmit={reagendar} noValidate>
-          <Input label="Data e hora" name="dataHoraInicio" type="datetime-local" value={formReagendar.dataHoraInicio}
-            error={erros.dataHoraInicio} onChange={(e) => setFormReagendar({ ...formReagendar, dataHoraInicio: e.target.value })} />
+          <InputData label="Data e hora" name="dataHoraInicio" comHora value={formReagendar.dataHoraInicio}
+            error={erros.dataHoraInicio} onChange={(valor) => setFormReagendar({ ...formReagendar, dataHoraInicio: valor })} />
           <Input label="Duração (minutos)" name="duracaoMinutos" type="number" min={30} step={15}
             value={formReagendar.duracaoMinutos} error={erros.duracaoMinutos}
             onChange={(e) => setFormReagendar({ ...formReagendar, duracaoMinutos: Number(e.target.value) })} />

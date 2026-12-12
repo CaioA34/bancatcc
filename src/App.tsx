@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Navigate, Outlet, Route, Routes, useNavigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Sidebar, { menus } from './components/Sidebar';
@@ -16,11 +17,28 @@ import Professores from './pages/Professores';
 import Salas from './pages/Salas';
 import SolicitarBanca from './pages/SolicitarBanca';
 import { authService } from './services/authService';
+import { periodoService } from './services/periodoService';
 
 // Só deixa entrar o usuário logado do perfil da rota; os outros vão para o login ou para a própria tela inicial.
 function Layout({ perfil }: { perfil: PerfilUsuario }) {
   const navigate = useNavigate();
   const usuario = authService.usuarioLogado();
+  const [periodo, setPeriodo] = useState('');
+
+  // A barra do topo mostra o período letivo mais recente.
+  async function carregarPeriodo() {
+    try {
+      const [ultimo] = await periodoService.listar('?_sort=inicioAgendamento&_order=desc&_limit=1');
+      setPeriodo(ultimo?.descricao ?? '');
+    } catch {
+      setPeriodo('');
+    }
+  }
+
+  useEffect(() => {
+    carregarPeriodo();
+  }, []);
+
   if (!usuario) return <Navigate to="/login" replace />;
   if (usuario.perfil !== perfil) return <Navigate to={menus[usuario.perfil][0].rota} replace />;
 
@@ -32,8 +50,9 @@ function Layout({ perfil }: { perfil: PerfilUsuario }) {
   return (
     <div className="d-flex flex-column flex-md-row min-vh-100">
       <Sidebar perfil={perfil} />
-      <div className="flex-grow-1 bg-light">
-        <Navbar usuario={usuario} onSair={sair} />
+      {/* Fundo cinza-azulado do Figma. */}
+      <div className="flex-grow-1" style={{ background: '#f4f6fb' }}>
+        <Navbar usuario={usuario} periodo={periodo} onSair={sair} />
         <main className="container-fluid p-4"><Outlet /></main>
       </div>
     </div>

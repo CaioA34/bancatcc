@@ -58,13 +58,18 @@ export default function Login() {
   return (
     <div className="container-fluid">
       <div className="row min-vh-100">
-        <div className="col-md-6 bg-primary text-white d-flex flex-column justify-content-center p-5">
-          <h1>BancaTCC</h1>
+        {/* Gradiente azul-escuro da tela de login do Figma. */}
+        <div className="col-md-6 text-white d-flex flex-column justify-content-center p-5"
+          style={{ background: 'linear-gradient(135deg, #1b2a4a, #1f4e9c)' }}>
+          <h1 className="fw-bold"><i className="bi bi-mortarboard-fill me-2"></i>BancaTCC</h1>
           <p className="lead">Agende sua banca de TCC, envie o PDF e acompanhe a avaliação em um só lugar.</p>
         </div>
-        <div className="col-md-6 d-flex align-items-center justify-content-center bg-light p-4">
+        <div className="col-md-6 d-flex align-items-center justify-content-center p-4" style={{ background: '#f4f6fb' }}>
           <form className="card shadow-sm p-4 w-100" style={{ maxWidth: 400 }} onSubmit={entrar} noValidate>
-            <h2 className="h4 mb-3">{primeiroAcesso ? 'Primeiro acesso: crie o coordenador' : 'Entrar'}</h2>
+            <h2 className="h4 mb-1">{primeiroAcesso ? 'Primeiro acesso: crie o coordenador' : 'Entrar'}</h2>
+            <p className="text-muted small mb-3">
+              {primeiroAcesso ? 'O banco está vazio. Crie a conta do coordenador.' : 'Use seu e-mail institucional.'}
+            </p>
             {erro && <Alert variant="danger">{erro}</Alert>}
             {primeiroAcesso && (
               <Input label="Nome" name="nome" value={nome} error={erros.nome} onChange={(e) => setNome(e.target.value)} />

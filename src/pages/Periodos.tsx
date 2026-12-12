@@ -3,6 +3,7 @@ import Alert from '../components/Alert';
 import Button from '../components/Button';
 import Card from '../components/Card';
 import Input from '../components/Input';
+import InputData from '../components/InputData';
 import Spinner from '../components/Spinner';
 import Table from '../components/Table';
 import type { Periodo } from '../models/Periodo';
@@ -93,15 +94,15 @@ export default function Periodos() {
             <form onSubmit={salvar} noValidate>
               <Input label="Descrição" name="descricao" placeholder="2026-2" value={form.descricao}
                 error={erros.descricao} onChange={(e) => setForm({ ...form, descricao: e.target.value })} />
-              <Input label="Início do agendamento" name="inicioAgendamento" type="date" value={form.inicioAgendamento}
-                error={erros.inicioAgendamento} onChange={(e) => setForm({ ...form, inicioAgendamento: e.target.value })} />
-              <Input label="Fim do agendamento" name="fimAgendamento" type="date" value={form.fimAgendamento}
-                error={erros.fimAgendamento} onChange={(e) => setForm({ ...form, fimAgendamento: e.target.value })} />
-              <Input label="Prazo do PDF pré-banca" name="prazoEnvioPreBanca" type="date" value={form.prazoEnvioPreBanca}
-                error={erros.prazoEnvioPreBanca} onChange={(e) => setForm({ ...form, prazoEnvioPreBanca: e.target.value })} />
-              <Input label="Prazo da versão final" name="prazoEnvioVersaoFinal" type="date"
+              <InputData label="Início do agendamento" name="inicioAgendamento" value={form.inicioAgendamento}
+                error={erros.inicioAgendamento} onChange={(valor) => setForm({ ...form, inicioAgendamento: valor })} />
+              <InputData label="Fim do agendamento" name="fimAgendamento" value={form.fimAgendamento}
+                error={erros.fimAgendamento} onChange={(valor) => setForm({ ...form, fimAgendamento: valor })} />
+              <InputData label="Prazo do PDF pré-banca" name="prazoEnvioPreBanca" value={form.prazoEnvioPreBanca}
+                error={erros.prazoEnvioPreBanca} onChange={(valor) => setForm({ ...form, prazoEnvioPreBanca: valor })} />
+              <InputData label="Prazo da versão final" name="prazoEnvioVersaoFinal"
                 value={form.prazoEnvioVersaoFinal} error={erros.prazoEnvioVersaoFinal}
-                onChange={(e) => setForm({ ...form, prazoEnvioVersaoFinal: e.target.value })} />
+                onChange={(valor) => setForm({ ...form, prazoEnvioVersaoFinal: valor })} />
               <div className="d-flex gap-2">
                 <Button type="submit">Salvar</Button>
                 {editandoId && <Button variant="outline-secondary" onClick={limpar}>Cancelar</Button>}

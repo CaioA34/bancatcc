@@ -4,6 +4,7 @@ import Badge from '../components/Badge';
 import Button from '../components/Button';
 import Card from '../components/Card';
 import Input from '../components/Input';
+import InputData from '../components/InputData';
 import Select from '../components/Select';
 import Spinner from '../components/Spinner';
 import type { ArquivoTcc } from '../models/ArquivoTcc';
@@ -161,8 +162,8 @@ export default function SolicitarBanca() {
             </div>
             <div className="col-lg-6">
               <Card title="2. Data, local e modalidade">
-                <Input label="Data e hora" name="dataHoraInicio" type="datetime-local" value={form.dataHoraInicio}
-                  error={erros.dataHoraInicio} onChange={(e) => setForm({ ...form, dataHoraInicio: e.target.value })} />
+                <InputData label="Data e hora" name="dataHoraInicio" comHora value={form.dataHoraInicio}
+                  error={erros.dataHoraInicio} onChange={(valor) => setForm({ ...form, dataHoraInicio: valor })} />
                 <Input label="Duração (minutos)" name="duracaoMinutos" type="number" min={30} step={15}
                   value={form.duracaoMinutos} error={erros.duracaoMinutos}
                   onChange={(e) => setForm({ ...form, duracaoMinutos: Number(e.target.value) })} />
