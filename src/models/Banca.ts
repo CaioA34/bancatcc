@@ -1,3 +1,7 @@
+import type { MembroBanca } from './MembroBanca';
+import type { Sala } from './Sala';
+import type { Tcc } from './Tcc';
+
 export type ModalidadeBanca = 'PRESENCIAL' | 'REMOTA' | 'HIBRIDA';
 export type StatusBanca = 'SOLICITADA' | 'CONFIRMADA' | 'REALIZADA' | 'CANCELADA' | 'REAGENDADA';
 export type ResultadoBanca = 'APROVADO' | 'APROVADO_COM_RESSALVAS' | 'REPROVADO';
@@ -18,6 +22,9 @@ export interface Banca {
 }
 
 export type NovaBanca = Omit<Banca, 'id' | 'notaFinal' | 'resultado'>;
+
+// Banca buscada com ?_expand=tcc&_expand=sala&_embed=membrosBanca.
+export type BancaDetalhada = Banca & { tcc: Tcc; sala?: Sala; membrosBanca: MembroBanca[] };
 
 const fimDa = (b: Pick<Banca, 'dataHoraInicio' | 'duracaoMinutos'>) =>
   new Date(b.dataHoraInicio).getTime() + b.duracaoMinutos * 60000;

@@ -1,3 +1,5 @@
+import type { Banca } from './Banca';
+
 export type PapelMembro = 'PRESIDENTE' | 'AVALIADOR' | 'SUPLENTE';
 export type StatusConvite = 'PENDENTE' | 'ACEITO' | 'RECUSADO';
 
@@ -9,3 +11,5 @@ export interface MembroBanca {
   statusConvite: StatusConvite;
   respondidoEm: string | null;
 }
+
+export type MembroComBanca = MembroBanca & { banca: Banca };

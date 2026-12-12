@@ -1,13 +1,13 @@
 {
   "usuarios": [
-    { "id": 1, "nome": "Helena Costa", "email": "helena@univ.edu.br", "senha": "123", "perfil": "COORDENADOR", "ativo": true, "criadoEm": "2026-08-01T09:00" },
-    { "id": 2, "nome": "Carlos Lima", "email": "carlos@univ.edu.br", "senha": "123", "perfil": "PROFESSOR", "ativo": true, "criadoEm": "2026-08-01T09:00" },
-    { "id": 3, "nome": "Marta Alves", "email": "marta@univ.edu.br", "senha": "123", "perfil": "PROFESSOR", "ativo": true, "criadoEm": "2026-08-01T09:00" },
+    { "id": 1, "nome": "Helena Costa", "email": "helena@email", "senha": "123", "perfil": "COORDENADOR", "ativo": true, "criadoEm": "2026-08-01T09:00" },
+    { "id": 2, "nome": "Carlos Lima", "email": "carlos@email", "senha": "123", "perfil": "PROFESSOR", "ativo": true, "criadoEm": "2026-08-01T09:00" },
+    { "id": 3, "nome": "Marta Alves", "email": "marta@email", "senha": "123", "perfil": "PROFESSOR", "ativo": true, "criadoEm": "2026-08-01T09:00" },
     { "id": 4, "nome": "Rui Prado", "email": "rui@ufg.br", "senha": "123", "perfil": "PROFESSOR", "ativo": true, "criadoEm": "2026-08-01T09:00" },
-    { "id": 5, "nome": "Ana Reis", "email": "ana.reis@univ.edu.br", "senha": "123", "perfil": "PROFESSOR", "ativo": true, "criadoEm": "2026-08-01T09:00" },
-    { "id": 6, "nome": "Mariana Oliveira", "email": "mariana@univ.edu.br", "senha": "123", "perfil": "ALUNO", "ativo": true, "criadoEm": "2026-08-01T09:00" },
-    { "id": 7, "nome": "Lívia Martins", "email": "livia@univ.edu.br", "senha": "123", "perfil": "ALUNO", "ativo": true, "criadoEm": "2026-08-01T09:00" },
-    { "id": 8, "nome": "Pedro Rocha", "email": "pedro@univ.edu.br", "senha": "123", "perfil": "ALUNO", "ativo": true, "criadoEm": "2026-08-01T09:00" }
+    { "id": 5, "nome": "Ana Reis", "email": "ana.reis@email", "senha": "123", "perfil": "PROFESSOR", "ativo": true, "criadoEm": "2026-08-01T09:00" },
+    { "id": 6, "nome": "Mariana Oliveira", "email": "mariana@email", "senha": "123", "perfil": "ALUNO", "ativo": true, "criadoEm": "2026-08-01T09:00" },
+    { "id": 7, "nome": "Lívia Martins", "email": "livia@email", "senha": "123", "perfil": "ALUNO", "ativo": true, "criadoEm": "2026-08-01T09:00" },
+    { "id": 8, "nome": "Pedro Rocha", "email": "pedro@email", "senha": "123", "perfil": "ALUNO", "ativo": true, "criadoEm": "2026-08-01T09:00" }
   ],
   "cursos": [
     { "id": 1, "nome": "Ciência da Computação", "codigo": "CC", "coordenadorId": 1 }

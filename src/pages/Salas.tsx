@@ -7,6 +7,7 @@ import Select from '../components/Select';
 import Spinner from '../components/Spinner';
 import Table from '../components/Table';
 import type { Sala } from '../models/Sala';
+import { bancaService } from '../services/bancaService';
 import { salaService } from '../services/salaService';
 
 const vazia: Omit<Sala, 'id'> = { nome: '', bloco: '', capacidade: 0, possuiProjetor: false };
@@ -61,6 +62,12 @@ export default function Salas() {
   async function excluir(sala: Sala) {
     if (!confirm(`Excluir a sala ${sala.nome}?`)) return;
     try {
+      // O JSON Server apaga em cascata as bancas que apontam para a sala excluída.
+      const bancas = await bancaService.listar(`?salaId=${sala.id}`);
+      if (bancas.length) {
+        setMensagem({ variant: 'danger', texto: `A sala ${sala.nome} tem bancas e não pode ser excluída.` });
+        return;
+      }
       await salaService.excluir(sala.id);
       setMensagem({ variant: 'success', texto: 'Sala excluída.' });
       carregar();

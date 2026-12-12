@@ -2,13 +2,19 @@ import { Navigate, Outlet, Route, Routes, useNavigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Sidebar, { menus } from './components/Sidebar';
 import type { PerfilUsuario } from './models/Usuario';
+import AgendaBancas from './pages/AgendaBancas';
+import Alunos from './pages/Alunos';
+import AvaliacaoBanca from './pages/AvaliacaoBanca';
+import Cursos from './pages/Cursos';
 import EnvioPdf from './pages/EnvioPdf';
 import Login from './pages/Login';
+import MinhasBancas from './pages/MinhasBancas';
 import Orientandos from './pages/Orientandos';
 import PainelAluno from './pages/PainelAluno';
 import Periodos from './pages/Periodos';
 import Professores from './pages/Professores';
 import Salas from './pages/Salas';
+import SolicitarBanca from './pages/SolicitarBanca';
 import { authService } from './services/authService';
 
 // Só deixa entrar o usuário logado do perfil da rota; os outros vão para o login ou para a própria tela inicial.
@@ -41,14 +47,20 @@ export default function App() {
       <Route path="/aluno" element={<Layout perfil="ALUNO" />}>
         <Route index element={<PainelAluno />} />
         <Route path="tcc" element={<EnvioPdf />} />
+        <Route path="banca" element={<SolicitarBanca />} />
       </Route>
       <Route path="/professor" element={<Layout perfil="PROFESSOR" />}>
         <Route index element={<Orientandos />} />
+        <Route path="bancas" element={<MinhasBancas />} />
+        <Route path="bancas/:membroId" element={<AvaliacaoBanca />} />
       </Route>
       <Route path="/coordenador" element={<Layout perfil="COORDENADOR" />}>
+        <Route index element={<AgendaBancas />} />
         <Route path="salas" element={<Salas />} />
         <Route path="periodos" element={<Periodos />} />
         <Route path="professores" element={<Professores />} />
+        <Route path="cursos" element={<Cursos />} />
+        <Route path="alunos" element={<Alunos />} />
       </Route>
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>

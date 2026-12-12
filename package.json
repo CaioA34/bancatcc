@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "api": "json-server --watch db.json --port 3001",
+    "api": "node -e \"const fs=require('fs');const t=fs.existsSync('db.json')?fs.readFileSync('db.json','utf8').trim():'';const db=t?JSON.parse(t):{};for(const c of ['usuarios','cursos','alunos','professores','periodos','tccs','arquivos','salas','disponibilidades','bancas','membrosBanca','avaliacoes','atas','notificacoes'])db[c]??=[];fs.writeFileSync('db.json',JSON.stringify(db,null,2))\" && json-server --watch db.json --port 3001",
     "preview": "vite preview"
   },
   "dependencies": {

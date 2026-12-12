@@ -17,6 +17,8 @@ export const menus: Record<PerfilUsuario, { rota: string; texto: string }[]> = {
     { rota: '/coordenador/salas', texto: 'Salas' },
     { rota: '/coordenador/periodos', texto: 'Períodos letivos' },
     { rota: '/coordenador/professores', texto: 'Professores' },
+    { rota: '/coordenador/cursos', texto: 'Cursos' },
+    { rota: '/coordenador/alunos', texto: 'Alunos' },
   ],
 };
 

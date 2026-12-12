@@ -7,6 +7,7 @@ import Spinner from '../components/Spinner';
 import Table from '../components/Table';
 import type { Periodo } from '../models/Periodo';
 import { periodoService } from '../services/periodoService';
+import { tccService } from '../services/tccService';
 
 const vazio: Omit<Periodo, 'id'> = {
   descricao: '', inicioAgendamento: '', fimAgendamento: '', prazoEnvioPreBanca: '', prazoEnvioVersaoFinal: '',
@@ -68,6 +69,12 @@ export default function Periodos() {
   async function excluir(periodo: Periodo) {
     if (!confirm(`Excluir o período ${periodo.descricao}?`)) return;
     try {
+      // O JSON Server apaga em cascata os TCCs que apontam para o período excluído.
+      const tccs = await tccService.listar(`?periodoId=${periodo.id}`);
+      if (tccs.length) {
+        setMensagem({ variant: 'danger', texto: `O período ${periodo.descricao} tem TCCs e não pode ser excluído.` });
+        return;
+      }
       await periodoService.excluir(periodo.id);
       setMensagem({ variant: 'success', texto: 'Período excluído.' });
       carregar();
